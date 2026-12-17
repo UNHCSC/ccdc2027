@@ -1,0 +1,40 @@
+config:
+  packages:
+    expected_repos:
+      - url
+      - url
+  
+  systemd:
+    - 
+  
+  firewall:
+    allowed_ports:
+      - 90
+      - 8080
+      - 22
+    expecting_new: false
+
+  users:
+    - eparker: 
+      password_hash: asdjkl
+      bashrc_hash: asjdlk
+      key: asjks
+      alert_logins: False
+      groups: 
+        - wheel, IT
+
+    - mgee:
+      password_Hash: askdjl
+      bashrc_hash: asjdlk
+      groups:
+        - IT
+      key: asdjk
+      alert_logins: True
+
+  groups:
+    expected:
+      wheel:
+        sudoers: True
+      IT:
+        sudoers: False
+
